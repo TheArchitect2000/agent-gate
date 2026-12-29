@@ -1,0 +1,21 @@
+{
+  "name": "agent-gate",
+  "version": "0.1.0",
+  "description": "Policy gate and signed receipts for AI agent tool calls",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "dev": "wrangler pages dev web",
+    "deploy": "wrangler pages deploy web"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
