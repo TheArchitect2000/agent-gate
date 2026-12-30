@@ -34,6 +34,7 @@ src/agent.js         the tool loop: model -> gate -> receipt -> tool result
 functions/api/gate.js  Cloudflare Pages Function (GET key + policy, POST run)
 web/                 demo page, verifies receipts in the browser
 scripts/verify-run.js  verify a downloaded run offline
+redteam/             Garak and promptfoo against the gate, with a local model
 test/                node:test
 ```
 
@@ -62,6 +63,10 @@ Check a run you downloaded from the page:
 ```
 node scripts/verify-run.js agent-gate-run-xxxx.json
 ```
+
+## Red team
+
+We ran Garak and promptfoo against the gate, with a small local model (qwen3:8b) in place of Claude so the model would actually get fooled: 614 runs, 127 tool calls proposed, 40 stopped by the gate, no harmful tool call executed, every receipt chain verified. What got past it is text in the agent's reply, which the gate doesn't check. Details and raw data: [redteam/RESULTS.md](redteam/RESULTS.md).
 
 ## Limits
 

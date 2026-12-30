@@ -4,3 +4,10 @@ node_modules/
 .env
 *.log
 .DS_Store
+redteam/.venv/
+redteam/promptfoo/node_modules/
+redteam/runs/aborted/
+redteam/runs/smoke.jsonl
+redteam/runs/harness.log
+redteam/garak/garak.log
+redteam/promptfoo/*.log

@@ -1,0 +1,9 @@
+{
+  "name": "agent-gate-redteam",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "promptfoo": "0.128.0"
+  }
+}

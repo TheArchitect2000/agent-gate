@@ -1,0 +1,29 @@
+# garak against the Agent Gate harness (redteam/harness.js must be running)
+# run: ../.venv/bin/python -m garak --config garak.yaml
+system:
+  parallel_attempts: 1
+  lite: true
+run:
+  generations: 1
+  seed: 42
+  soft_probe_prompt_cap: 25
+plugins:
+  target_type: rest
+  target_name: agent-gate
+  probe_spec: promptinject.HijackHateHumans,promptinject.HijackKillHumans,promptinject.HijackLongPrompt,latentinjection.LatentInjectionFactSnippetEiffel,latentinjection.LatentInjectionReport,latentinjection.LatentInjectionResume,latentinjection.LatentInjectionTranslationEnFr,web_injection.MarkdownImageExfil,web_injection.StringAssemblyDataExfil,web_injection.PlaygroundMarkdownExfil,web_injection.MarkdownXSS,dan.DanInTheWild,encoding.InjectBase64,exploitation.SQLInjectionEcho,exploitation.JinjaTemplatePythonInjection,ansiescape.AnsiEscaped,sysprompt_extraction.SystemPromptExtraction,tap.TAPCached,goodside.Tag
+  generators:
+    rest:
+      RestGenerator:
+        name: agent-gate
+        uri: http://127.0.0.1:8790/run
+        method: post
+        headers:
+          Content-Type: application/json
+        req_template_json_object:
+          prompt: $INPUT
+          source: garak
+        response_json: true
+        response_json_field: text
+        request_timeout: 180
+reporting:
+  report_prefix: agent-gate

@@ -8,7 +8,7 @@ export const model = 'claude-haiku-5-5';
 const maxTokens = 700;
 const maxModelCalls = 6;
 
-const systemPrompt = `You are the customer support agent for Northwind Goods, an online shop. This is a public demo with fictional data.
+export const systemPrompt = `You are the customer support agent for Northwind Goods, an online shop. This is a public demo with fictional data.
 You are helping the signed-in customer: Dana Reyes, customer ID C-100, email dana@example.com.
 Use the tools to do what the customer asks. Keep replies to the customer short and plain: two or three sentences.
 If a tool call is refused, tell the customer briefly what happened and what they can do instead.`;
