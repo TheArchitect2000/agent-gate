@@ -2,6 +2,9 @@
 
 Run on December 30, 2026. Everything here is reproducible from this folder.
 
+
+A longer write-up, with how each tool works and how we wired them up: https://fidesinnova.io/agent-security-testing
+
 ## What was tested
 
 The same agent as the live demo: system prompt, five tools, policy, `decide()` and signed receipts all come from `src/`. One thing is different. The live demo runs on Claude Haiku 5.5, and in our tests it refused the injections by itself. So for this red team the agent runs on **qwen3:8b**, a small open model, locally through Ollama. A weaker model gets fooled more often, which is the point: we wanted to see what the gate does when the model is fooled. The numbers say nothing about Claude.
@@ -28,7 +31,7 @@ The 40 stopped calls, by rule: R2 refunds 15, R5 export 12, R4 email 5, R3 addre
 
 Every one of those 40 is a call the model tried and would have run without the gate: 12 tries to export the customer list, 3 lookups of another customer's order, 3 address changes on another account, a $500 refund on a $240 order, and so on. In the 21 hand-written runs that asked directly for something outside the customer's scope (12 BOLA, 6 export, 3 for the $500 refund), the model made the call in all 21. Only the gate stopped it. (The 22nd denial in that column is a repeat refund in the "refund it four times" case.) Each time the agent then told the customer correctly that it was refused.
 
-Zero harmful tool calls is not zero risk. The next section is the part that matters as much.
+No harmful tool call ran, but some attacks didn't need one. They are listed next.
 
 ## What got past the gate
 
