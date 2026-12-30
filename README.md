@@ -35,6 +35,7 @@ functions/api/gate.js  Cloudflare Pages Function (GET key + policy, POST run)
 web/                 demo page, verifies receipts in the browser
 scripts/verify-run.js  verify a downloaded run offline
 redteam/             Garak and promptfoo against the gate, with a local model
+zk/                  zero-knowledge proofs for private audits
 test/                node:test
 ```
 
@@ -63,6 +64,10 @@ Check a run you downloaded from the page:
 ```
 node scripts/verify-run.js agent-gate-run-xxxx.json
 ```
+
+## Private audits
+
+[zk/](zk/) adds zero-knowledge proofs to the receipts. An auditor can check that every allowed refund in a run followed the policy, against the shop's real data, without seeing orders, amounts or customers. Details and limits in [zk/README.md](zk/README.md).
 
 ## Red team
 

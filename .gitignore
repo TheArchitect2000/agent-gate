@@ -11,3 +11,7 @@ redteam/runs/smoke.jsonl
 redteam/runs/harness.log
 redteam/garak/garak.log
 redteam/promptfoo/*.log
+zk/build/*.ptau
+zk/build/refund_0000.zkey
+zk/build/refund.r1cs
+zk/build/compile.log
