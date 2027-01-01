@@ -12,7 +12,7 @@ MCP gateway in Docker, in front of any MCP tool servers:
 
 ```
 docker run -p 8080:8080 -v $PWD/gate.yaml:/config/gate.yaml:ro -v agent-gate-data:/data \
-  -e GATE_API_KEY=change-me ghcr.io/thearchitect2000/agent-gate:0.2.0
+  -e GATE_API_KEY=change-me ghcr.io/thearchitect2000/agent-gate:0.2.1
 ```
 
 Policy file, receipts and options: [gateway/README.md](gateway/README.md).

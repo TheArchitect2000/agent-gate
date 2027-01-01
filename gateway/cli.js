@@ -63,7 +63,8 @@ async function main(argv) {
     if (values.key) pub = JSON.parse(readFileSync(values.key, 'utf8'));
     else if (values.url) pub = await (await fetch(new URL('/.well-known/agent-gate.json', values.url))).json();
     else throw new Error('give --key or --url');
-    const policySha256 = configPath ? await sha256(loadConfig(configPath).text) : undefined;
+    // only check the policy hash when a policy file is named on the command line
+    const policySha256 = values.config ? await sha256(loadConfig(values.config).text) : undefined;
     const lines = readFileSync(file, 'utf8').split('\n').filter(Boolean);
     const r = await verifyLog(lines, { publicJwk: pub.publicJwk, kid: pub.kid, policySha256 });
     console.log(`${r.ok ? 'VALID' : 'INVALID'}: ${r.receipts} receipts, allow ${r.counts.allow || 0}, deny ${r.counts.deny || 0}, hold ${r.counts.hold || 0}, results ${r.counts.result}`);

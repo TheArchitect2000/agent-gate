@@ -15,7 +15,7 @@ docker run -p 8080:8080 \
   -v $PWD/gate.yaml:/config/gate.yaml:ro \
   -v agent-gate-data:/data \
   -e GATE_API_KEY=change-me \
-  ghcr.io/thearchitect2000/agent-gate:0.2.0
+  ghcr.io/thearchitect2000/agent-gate:0.2.1
 ```
 
 From source (Node 22+):

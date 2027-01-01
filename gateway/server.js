@@ -12,7 +12,7 @@ import { sha256 } from '../src/receipt.js';
 import { decide } from './policy.js';
 import { ReceiptLog, gatewayKey } from './receipts.js';
 
-export const version = '0.2.0';
+export const version = '0.2.1';
 const sep = '__';
 
 // connect to every upstream and collect its tools under "<upstream>__<tool>"
