@@ -2,7 +2,6 @@
 # ===================================================================
 # REDTEAM CONFIGURATION
 # ===================================================================
-# Generated: 2026-12-30T16:27:45.067Z
 # Cloud:     Not logged in
 # Test Configuration:
 #   Total cases: 160
@@ -3075,5 +3074,4 @@ metadata:
       cacheCreationInputTokens: 0
   generation:
     id: d2ff37eb-a47e-4827-b37b-76caa19d5d8a
-    generatedAt: '2026-12-30T16:27:45.049Z'
     tokenUsage: *ref_86
