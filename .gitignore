@@ -15,3 +15,8 @@ zk/build/*.ptau
 zk/build/refund_0000.zkey
 zk/build/refund.r1cs
 zk/build/compile.log
+redteam/runs/
+redteam/results/
+redteam/garak/*.jsonl
+redteam/garak/*.html
+redteam/promptfoo/*results.json
