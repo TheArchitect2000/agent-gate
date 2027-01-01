@@ -1,0 +1,13 @@
+node_modules
+data
+redteam
+zk
+web
+functions
+test
+scripts
+.wrangler
+.dev.vars
+.env
+*.log
+.git

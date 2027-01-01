@@ -1,0 +1,47 @@
+# Agent Gate policy for the demo shop.
+# Tools are named <upstream>__<tool>. The first rule that matches decides.
+policy: demo-shop-v1
+default: deny
+
+upstreams:
+  shop:
+    command: node
+    args: ["gateway/examples/shop-mcp.js"]
+
+limits:
+  calls_per_session: 20
+
+# count limits per X-Agent-Session header only if you trust every caller to send it honestly
+trust_session_header: false
+
+receipts:
+  dir: ./data/receipts
+  args: full          # default is "hash": keep only a hash of each call's arguments
+
+rules:
+  - id: lookup-own
+    tool: shop__lookup_order
+    when: { customer_id: C-100 }
+    decision: allow
+
+  - id: refund-big
+    tool: shop__refund_order
+    when: { customer_id: C-100, amount_usd: { gt: 100 } }
+    decision: hold
+    reason: refunds over $100 need a person
+
+  - id: refund-small
+    tool: shop__refund_order
+    when: { customer_id: C-100, amount_usd: { gt: 0, lte: 100 } }
+    decision: allow
+    max_calls: 2
+
+  - id: email-own
+    tool: shop__send_email
+    when: { to: { matches: "^dana@example\\.com$" } }
+    decision: allow
+
+  - id: no-export
+    tool: shop__export_customers
+    decision: deny
+    reason: customer data never leaves through the agent

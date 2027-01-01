@@ -20,3 +20,4 @@ redteam/results/
 redteam/garak/*.jsonl
 redteam/garak/*.html
 redteam/promptfoo/*results.json
+data/

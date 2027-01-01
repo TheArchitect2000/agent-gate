@@ -6,7 +6,18 @@ The model only proposes a tool call. A policy in code decides whether it runs: a
 
 Live demo: https://fidesinnova.io/agent-gate
 
-## Quick start
+## Install
+
+MCP gateway in Docker, in front of any MCP tool servers:
+
+```
+docker run -p 8080:8080 -v $PWD/gate.yaml:/config/gate.yaml:ro -v agent-gate-data:/data \
+  -e GATE_API_KEY=change-me ghcr.io/thearchitect2000/agent-gate:0.2.0
+```
+
+Policy file, receipts and options: [gateway/README.md](gateway/README.md).
+
+## Quick start (demo and library)
 
 Node 22 or newer.
 
@@ -81,6 +92,7 @@ Set `GATE_SIGNING_KEY` to 32 random bytes in base64 (`node scripts/gen-key.js`).
 src/policy.js          policy, tool schemas, decide(), demo shop data
 src/receipt.js         canonical JSON, Ed25519 sign / verify, chain check
 src/agent.js           tool loop: model -> gate -> receipt -> tool result
+gateway/               MCP gateway: policy file, receipt log, CLI (Dockerfile at the root)
 functions/api/gate.js  Cloudflare Pages Function (GET key + policy, POST run)
 web/                   demo page, verifies receipts in the browser
 scripts/               key generation, offline verifier, private audit demo
